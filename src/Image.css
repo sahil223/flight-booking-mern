@@ -1,0 +1,145 @@
+.hero-image {
+  min-height: 570px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  margin-bottom: 10cdpx;
+}
+
+.hero-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 27, 42, 0.18),
+    rgba(4, 18, 27, 0.8)
+  );
+  z-index: -1;
+}
+
+.hero-overlay {
+  text-align: center;
+  align-self: start;
+  padding-top: 95px;
+}
+
+.hero-overlay h1 {
+  font-size: 60px;
+  margin: 0;
+}
+
+.flight-booking {
+  position: absolute;
+  bottom: 100px;
+  width: min(1120px, calc(100% - 40px));
+  padding: 20px;
+  border-radius: 14px;
+  background: white;
+  color: #172c43;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.27);
+}
+
+.trip-options {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 15px;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 30px 1fr 1fr 1fr 1fr 160px;
+  align-items: center;
+  border: 1px solid #dce5e9;
+  border-radius: 9px;
+  min-height: 67px;
+}
+
+.booking-fields label {
+  padding: 0 15px;
+  border-right: 1px solid #dce5e9;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-fields label span {
+  font-size: 10px;
+  color: #77889a;
+  font-weight: bold;
+}
+
+.booking-fields input,
+.booking-fields select {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  color: #193047;
+  font-weight: 600;
+}
+
+.swap-locations {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #bbd8d8;
+  border-radius: 50%;
+  background: #f4fbfb;
+  color: #118d89;
+  cursor: pointer;
+}
+
+.find-flights {
+  height: 47px;
+  margin-right: 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #f27653;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-message {
+  margin: 12px 0 0;
+  color: #128c88;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .hero-image {
+    min-height: 700px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 42px;
+  }
+
+  .booking-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    border: 0;
+  }
+
+  .booking-fields label {
+    height: 60px;
+    border: 1px solid #dce5e9;
+    border-radius: 7px;
+    justify-content: center;
+  }
+
+  .find-flights {
+    grid-column: span 2;
+    margin: 0;
+  }
+}
