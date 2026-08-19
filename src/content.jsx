@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import "./styles/content.css";
+import "./styles/Content.css";
 
 const Content = () => {
   const [activeTab, setActiveTab] = useState("popular");
